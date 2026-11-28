@@ -1,0 +1,6 @@
+{
+  "name": "ModelCraft",
+  "description": "Learn Software Engineering System Modeling diagrams the easy way. Visual, simple, interactive guides for Use Case, Class, Activity, Sequence, and ER diagrams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

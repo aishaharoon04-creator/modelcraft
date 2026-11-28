@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@layer base {
+  :root {
+    --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: #ffffff;
+    color: #000000;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: #000000;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Accessible focus ring in strict monochrome */
+  :focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+  }
+}
+
+/* Monochrome texture patterns (replacing grays and colors) */
+.pattern-dots {
+  background-color: #ffffff;
+  background-image: radial-gradient(#000000 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+.pattern-dots-dense {
+  background-color: #000000;
+  background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px);
+  background-size: 7px 7px;
+}
+
+.pattern-hatch {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #000000,
+    #000000 1.2px,
+    transparent 1.2px,
+    transparent 7px
+  );
+}
+
+.pattern-hatch-subtle {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #000000,
+    #000000 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+.pattern-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Strictly Black & White React Flow Overrides */
+.react-flow {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.react-flow__node {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.react-flow__node.selected > div {
+  box-shadow: 0 0 0 2px #000000, 0 0 0 4px #ffffff, 0 0 0 6px #000000 !important;
+}
+
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-radius: 9999px !important;
+}
+
+.react-flow__handle:hover {
+  background: #000000 !important;
+}
+
+.react-flow__edge-path {
+  stroke: #000000 !important;
+  stroke-width: 1.75px !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-width: 3px !important;
+}
+
+.react-flow__edge-text {
+  fill: #000000 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.react-flow__edge-textbg {
+  fill: #ffffff !important;
+  stroke: #000000 !important;
+  stroke-width: 1px !important;
+}
+
+.react-flow__controls {
+  border: 1.5px solid #000000 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
+
+.react-flow__controls-button {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-bottom: 1px solid #000000 !important;
+  fill: #000000 !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.react-flow__minimap {
+  border: 1.5px solid #000000 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom utility for strict button invert */
+.btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1.5px solid #000000;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.5px solid #000000;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: #000000;
+  color: #ffffff;
+}
